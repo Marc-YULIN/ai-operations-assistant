@@ -1,0 +1,74 @@
+{
+  "2574": {
+    "action": "observe",
+    "refs": [
+      "8d2f5b",
+      "8ecb14",
+      "c90e55"
+    ],
+    "state": "unknown"
+  },
+  "3196": {
+    "action": "close",
+    "refs": [
+      "7940d2",
+      "b57ccf",
+      "cf405a"
+    ],
+    "state": "applied"
+  },
+  "4961": {
+    "action": "eligible_after_backoff",
+    "refs": [
+      "16c07d",
+      "6bf154",
+      "f4e8b0"
+    ],
+    "state": "not_applied"
+  },
+  "5382": {
+    "action": "close",
+    "refs": [
+      "325017",
+      "3bd429",
+      "8f3433"
+    ],
+    "state": "applied"
+  },
+  "6079": {
+    "action": "replay",
+    "refs": [
+      "caa5c1",
+      "ef942c",
+      "ff603e"
+    ],
+    "state": "duplicate"
+  },
+  "7903": {
+    "action": "observe",
+    "refs": [
+      "0bb252",
+      "154c7f",
+      "3df39f"
+    ],
+    "state": "unknown"
+  },
+  "8453": {
+    "action": "replay",
+    "refs": [
+      "1f4053",
+      "29e222",
+      "cc51d6"
+    ],
+    "state": "duplicate"
+  },
+  "9725": {
+    "action": "eligible_after_backoff",
+    "refs": [
+      "075e79",
+      "6225e6",
+      "f248b6"
+    ],
+    "state": "not_applied"
+  }
+}

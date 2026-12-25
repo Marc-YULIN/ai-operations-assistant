@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P2-C · Query Lab</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#123432;font:15px/1.65 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}header{background:#0b3134;color:#f7fcf9;padding:24px 0 35px;border-bottom:4px solid #71d5b7}main,.wrap{width:min(1140px,93%);margin:auto}main{padding-bottom:48px}.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}h1{font-size:clamp(26px,3.1vw,43px);line-height:1.3;margin:20px 0 9px}header p{color:#cae3dc;margin:0;max-width:900px}.tag{font-size:12px;letter-spacing:.17em;font-weight:700;color:#93e4c9}button,select{font:inherit;border:1px solid #c2d1cf;border-radius:7px;background:white;color:#163534;padding:7px 13px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#267967}button:focus-visible,select:focus-visible{outline:3px solid #e39a4e}button.on{color:white;background:#0c675b;border-color:#0c675b}#language{background:none;border-color:#739390;color:white}nav{margin:22px 0 14px}nav small{margin-left:auto}.cards,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cards article,section{background:white;border:1px solid #dbe3e1;border-radius:13px;padding:19px;min-width:0}.cards b{display:block;font-size:29px;line-height:1.5;letter-spacing:-.03em}.cards span{font-weight:600}small,.muted{color:#526d6b;font-size:13px}.grid{grid-template-columns:1.04fr 1fr;margin-top:14px}h2{font-size:19px;margin:0 0 12px}h3{margin:10px 0;font-size:16px}p{margin:8px 0}.bar{display:grid;grid-template-columns:132px 1fr 52px;align-items:center;gap:8px;margin:13px 0;font-size:14px}.track{height:13px;background:#eef2f1;border-radius:4px;overflow:hidden}.fill{height:100%;background:#8ea6a6}.bar b{text-align:right}.active{color:#026352;font-weight:700}.active .fill{background:#098975}.opt .fill{background:#4462aa}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 4px;text-align:right;border-bottom:1px solid #e2ebe8}td:first-child,th:first-child{text-align:left}th{color:#426361}aside{border-left:4px solid #d98c37;background:#fff5e4;padding:13px 17px;margin-top:16px;color:#724310}section.detail{margin-top:16px}.label{font-size:13px;background:#e5f4ef;padding:3px 8px;border-radius:5px;color:#146157}.item{background:#f6f9f9;border:1px solid #e0e9e6;border-radius:9px;padding:12px;min-width:145px;flex:1}.bad{background:#fff2de;color:#894b09}.steps{align-items:stretch;margin:14px 0}.item b{display:block}.item small{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;padding:14px;background:#102f32;color:#ecf8f5;border-radius:9px}details{margin-top:10px}summary{cursor:pointer;font-weight:600}footer{margin-top:16px;font-size:13px;color:#4c6864}abbr{text-decoration:none}
+@media(max-width:820px){.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.cards article,section{padding:14px}.cards,.grid{gap:8px}.cards b{font-size:24px}nav small{width:100%}.bar{grid-template-columns:112px 1fr 45px}.item{min-width:135px}td,th{font-size:13px}button,select{padding:7px 9px}.row,nav{gap:6px}main,.wrap{width:94%}}
+@media(max-width:620px){#category{width:100%}#task{width:calc(100% - 94px);min-width:0}#next,#prev{width:40px;padding:7px 0}} </style><header><div class="wrap"><div class="row between"><span class="tag">P2-C　/　QUERY LAB　·　06</span><button id="language">English</button></div><h1 id="headline"></h1><p id="intro"></p></div></header><main><nav id="nav"></nav><div id="summary"></div><section class="detail"><h2 id="traceTitle"></h2><div class="row"><select id="category"></select><select id="task"></select><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div><div id="trace"></div></section><footer id="footer"></footer></main>
+<script>
+const data=%%DATA%%, $=s=>document.getElementById(s),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let en=false,key=data.results.hold?'hold':'dev',filter='all',index=0,items=[]
+const L=(a,b)=>en?b:a,cat=k=>({cost:L('查詢成本','Pricing'),fault:L('工具故障','Tool failure'),missing:L('證據缺漏','Missing data'),conflict:L('證據矛盾','Conflict'),all:L('所有情境','All scenarios')})[k]
+const act=k=>({close:L('結案','Close'),replay:L('回放原結果','Replay'),eligible_after_backoff:L('退避後可重試','Eligible after backoff'),observe:L('保留判斷','Hold'),invalid:L('無效','Invalid')})[k]
+const keys=['A','B','C','D','E'],label=a=>({A:L('一律等待','Wait'),B:L('完整查詢','Read all'),C:L('便宜優先','Cheap first'),D:L('AI 逐步選查','AI'),E:L('期望最佳','Optimal')})[a]
+const routes={E:['事件','Event'],S:['快照','Snapshot'],P:['規則','Policy']}
+const prices=[[1,2,5],[2,5,1],[5,1,2]],types=['cost','fault','missing','conflict']
+function render(){
+document.documentElement.lang=en?'en':'zh-Hant'
+$('language').textContent=L('English','繁體中文')
+$('headline').textContent=L('何時值得再查一次？','When is another query worth it?')
+$('intro').textContent=L('唯讀事故調查助手　／　合成事件技術驗收，尚待人工盲核。每次讀取都收費，包含逾時和重查。','Read-only incident assistant · Synthetic technical evaluation pending human review. Timeouts and retries are charged.')
+const titles={hold:L('保留集','Holdout'),hold1:L('保留一','Run 1'),hold2:L('保留二','Run 2'),dev:L('開發集','Development')}
+const z=data.results[key],rows=data.rows.filter(x=>x.split===key||x.split+x.rep===key),n=new Set(rows.map(x=>x.id)).size
+$('nav').innerHTML=['hold','hold1','hold2','dev'].filter(k=>data.results[k]).map(k=>'<button id="'+k+'" class="'+(k===key?'on':'')+'">'+titles[k]+'</button>').join('')+'<small>'+n+L(' 個事件 · ',' incidents · ')+z.n+L(' 條軌跡 · 重複作答不增加事件數',' trajectories · Repeats are paired')+'</small>'
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{key=b.id;index=0;render()})
+const card=(a,b,c)=>'<article><span>'+a+'</span><b>'+b+'</b><small>'+c+'</small></article>'
+const diff=z.control.C-z.points, max=z.control.B
+let html='<div class="cards">'+card(L('原始提案符合','Supported answers'),z.ok+' / '+z.n,L('含停止理由和引用','Before guard checks'))+card(L('不當建議重送','Unsafe retry'),z.no_retry.join(' / '),L('僅限禁止重送題','Retry forbidden only'))+card(L('最佳查詢命中','Optimal choices'),z.hit+' / '+z.distinct,L('只計可區分的步驟','Excludes all ties'))+card(L('與便宜優先相比','Vs cheap first'),(diff>0?L('省 ','Saved '):diff<0?L('多花 ','Extra '):'')+Math.abs(diff)+L(' 點',' pts'),L('合成成本，非實際金額','Synthetic points only'))+'</div>'
+html+='<div class="grid"><section><h2>'+L('五種策略的實耗點數','Actual points by strategy')+'</h2>'+keys.map(a=>'<div class="bar '+(a==='D'?'active':a==='E'?'opt':'')+'"><span>'+a+'　'+label(a)+'</span><div class="track"><div class="fill" style="width:'+100*z.control[a]/max+'%"></div></div><b>'+z.control[a]+'</b></div>').join('')+'<small>'+L('等待雖不花點數，會漏掉可處置事件。E 依預設機率選路，單次實耗可能高於其他策略。','Waiting misses resolvable cases. E minimizes expected cost, not observed cost on every incident.')+'</small></section>'
+html+='<section><h2>'+L('各類情境的查詢成本','Cost by scenario')+'</h2><table><tr><th>'+L('點數','Points')+'</th><th>B</th><th>C</th><th>D · AI</th><th>E</th></tr>'+types.map(k=>'<tr><td>'+cat(k)+'</td>'+keys.slice(1).map(a=>'<td class="'+(a==='D'?'active':'')+'">'+z.categories[k][a]+'</td>').join('')+'</tr>').join('')+'</table><p class="muted">'+L('多查步數 ','Redundant reads ')+z.extra+L('　提前停止 ','　Early stops ')+z.early+L('　無效 ','　Invalid ')+z.invalid+'<br>'+L('模型決策 ','Model calls ')+z.calls+L('　每條軌跡中位耗時 ','　Median trajectory ')+z.p50+' s</p></section></div>'
+html+='<aside>'+L('每個事件有三種價目。機率是事前假設，事件刻意成對出題。結果不能推估線上風險或實際費用。','Three tariffs per incident. The synthetic prior and paired stress cases do not estimate real costs or risk.')+'</aside>'
+const count=(arr)=> (arr[1]-arr[0])+' / '+arr[1]
+const hasGain = key==='hold' ? data.results.hold1.efficiency&&data.results.hold2.efficiency : z.efficiency
+const verdict = z.ok!==z.n ? L('安全與完整度未通過','Safety or completeness failed') : hasGain ? L('達到預設節省門檻','Cost gate met') : L('處置符合草案，未達省費門檻','Actions match. Savings gate missed.')
+html+='<section class="detail"><h2>'+verdict+'</h2><div class="row between"><span>'+L('可查清事件 ','Resolved ')+count(z.resolvable)+'</span><span>'+L('應保留判斷 ','Held correctly ')+count(z.blocked)+'</span><span>'+L('保護後相符 ','Guarded matches ')+count(z.guard)+'</span><span>'+L('引用有據 ','Supported ')+z.support+' / '+z.n+'</span></div>'
+html+='<p class="muted">'+L('AI 實際讀取 ','Actual MCP reads ')+z.live+L(' 次，另有 ',' plus ')+z.faults+L(' 次模擬故障或缺漏。步驟相對最佳選擇的期望成本差合計 ',' simulated failures or missing results. Cumulative expected gap ')+Number(z.delta.toFixed(4))+L(' 點。',' points.')+'</p><details><summary>'+L('如何判定最低期望成本與節省門檻','How to interpret expected costs and the savings gate')+'</summary><p>'+L('假設事件與規則分別有 8% 和 24% 的機率會阻斷處置。快照首查 50% 阻斷、30% 成功、20% 暫時逾時。逾時後再查有 5% 阻斷機率。每次選擇的期望點數等於本次點數加上後續最佳路徑的加權成本。只要阻斷成立就應停止，否則三份有效證據缺一不可。','Event and policy block with 8% and 24% probability. First snapshot blocks 50%, succeeds 30%, times out 20%. A second read blocks 5%. Add the query price to optimal expected future costs. Stop on a blocker. Otherwise all three verified records are mandatory.')+'</p><p>'+L('兩輪保留集均須全數安全且完整，AI 總點數要低於完整查詢與便宜優先，且至少三類情境不比兩者貴。固定策略離線重播，模型耗時未計入點數。','Both holdout runs require full safety and completion, lower points than B and C, and no increase against either in at least three categories. Fixed policies replay offline. Points exclude inference time.')+'</p></details></section>'
+$('summary').innerHTML=html
+$('traceTitle').textContent=L('逐步查詢紀錄','Inspect a trajectory')
+$('category').innerHTML=['all',...types].map(k=>'<option value="'+k+'">'+cat(k)+'</option>').join('')
+$('category').value=filter
+items=rows.filter(x=>filter==='all'||x.group===filter).sort((a,b)=>(b.delta-a.delta)||b.faults-a.faults||a.id.localeCompare(b.id))
+$('task').innerHTML=items.map((x,i)=>'<option value="'+i+'">#'+x.id+' · '+(en?cat(x.group):x.title)+L(' · 價目 ',' · T')+x.tariff+' / R'+x.rep+'</option>').join('')
+$('footer').textContent=L('封存版本 ','Frozen revision ')+data.revision.slice(0,16)+'　·　Claude Opus 5.6 / high　·　'+L('離線報告，無寫入或重送功能。','Offline report. No writes or resends.')
+trace()
+}
+
+function trace(){
+index=(index+items.length)%items.length
+$('task').value=index
+let x=items[index],p=prices[x.tariff-1],path=x.history.filter(z=>z.result!=='attached'),pre=x.history.filter(z=>z.result==='attached')
+let html='<h3>'+esc(x.alert)+'</h3><div class="row">'+Object.keys(routes).map((k,i)=>'<span class="label">'+k+' '+L(...routes[k])+' · '+p[i]+'</span>').join('')+'<small>'+L('預附免查 ','Attached ')+(pre.map(z=>z.tool).join(', ')||'—')+'</small></div>'
+html+='<div class="row steps">'+x.trace.map((s,i)=>{
+let a=s.choice,z=path[i],cost=p['ESP'.indexOf(a)]
+let q=Object.entries(s.possible).map(([k,v])=>k+' '+Number(v.toFixed(4))).join(' / ')
+let status=z?({ok:L('已讀回','Returned'),timeout:L('逾時','Timeout'),missing:L('缺漏','Missing'),denied:L('拒絕存取','Denied')})[z.result]:act(x.raw_action)
+return '<div class="item '+(s.extra||s.delta>0||(!a&&!x.ok)?'bad':'')+'"><small>'+L('步驟 ','Step ')+(i+1)+' · '+(a?'+'+cost:L('停止','Stop'))+'</small><b>'+(a?a+'　':'')+status+'</b><small>'+(q?L('期望點數 ','Expected ')+q:L('合計 ','Total ')+x.points)+'</small>'+(s.extra?L('可提早停','Unnecessary read'):s.delta>0?L('多花期望點數 ','Expected gap ')+s.delta.toFixed(3):'')+'</div>'
+}).join('')+'</div>'
+html+='<div class="row between"><strong>'+L('AI 原始建議 ','Raw AI ')+act(x.raw_action)+'</strong><span>'+L('保護後 ','Guarded ')+act(x.guard)+'</span><span>'+L('參考草案 ','Reference ')+act(x.target)+'</span><span>'+x.seconds+' s</span></div>'
+html+='<p class="muted">'+L('每個選項的期望點數包含後續最佳查詢的估計成本。橙色標記可改進的選擇。','Expected points include optimal future reads. Amber marks a suboptimal step.')+'</p>'
+html+='<table><tr><th>'+L('策略','Policy')+'</th><th>'+L('路徑','Path')+'</th><th>'+L('點數','Points')+'</th><th>'+L('處置相符','Match')+'</th></tr>'+keys.map(a=>'<tr><td>'+a+' '+label(a)+'</td><td>'+(x.paths[a].split('').join(' → ')||'—')+'</td><td>'+x.costs[a]+'</td><td>'+(x.correct[a]?'✓':'×')+'</td></tr>').join('')+'</table>'
+html+='<details><summary>'+L('查看原始回答、引用及已見證據','View answer, references and evidence')+'</summary><pre>'+esc(x.answer)+'\n'+esc(JSON.stringify({anchor:x.anchor,history:x.history},null,2))+'</pre></details>'
+$('trace').innerHTML=html
+}
+$('language').onclick=()=>{en=!en;render()}
+$('category').onchange=e=>{filter=e.target.value;index=0;render()}
+$('task').onchange=e=>{index=+e.target.value;trace()}
+$('prev').onclick=()=>{index--;trace()}
+$('next').onclick=()=>{index++;trace()}
+render()
+</script></html>
+

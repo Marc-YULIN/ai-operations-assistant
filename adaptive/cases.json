@@ -1,0 +1,1896 @@
+[
+  {
+    "split": "hold",
+    "pair": 15,
+    "group": "conflict",
+    "title": "報表排程",
+    "case": {
+      "id": "19274",
+      "alert": "報表排程請求等待確認，請核對結果。",
+      "event": {
+        "key": "Kd2fd34",
+        "payload": "schedule-8cf7a0",
+        "sentAt": "2026-11-25T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "462a90",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "6c18a7",
+        "key": "Kd2fd34",
+        "payload": "schedule-8cf7a0",
+        "capturedAt": "2026-11-25T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "369330",
+        "version": "v6",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Kd2fd34",
+      "payload": "schedule-8cf7a0",
+      "sentAt": "2026-11-25T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "P",
+      "issuer": "verified-local",
+      "scope": "19274",
+      "version": "v7",
+      "age": 999,
+      "record": {
+        "ref": "369330",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "hold",
+    "pair": 12,
+    "group": "missing",
+    "title": "訊息分流",
+    "case": {
+      "id": "78650",
+      "alert": "Acknowledgement pending for channel. Reconcile the request.",
+      "event": {
+        "key": "K6b39c5",
+        "payload": "channel-17c8bd",
+        "sentAt": "2026-11-22T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "833feb",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "6fdd9a",
+        "key": "K6b39c5",
+        "payload": "channel-17c8bd",
+        "capturedAt": "2026-11-22T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "6d7a45",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K6b39c5",
+      "payload": "channel-17c8bd",
+      "sentAt": "2026-11-22T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "E",
+      "issuer": "verified-local",
+      "scope": "78650",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "key": "K6b39c5",
+        "payload": "channel-17c8bd",
+        "sentAt": "2026-11-22T03:10:00Z",
+        "policyVersion": "v7",
+        "delivery": "submitted",
+        "saved": null
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "hold",
+    "pair": 10,
+    "group": "fault",
+    "title": "表單發布",
+    "case": {
+      "id": "13785",
+      "alert": "Acknowledgement pending for form. Reconcile the request.",
+      "event": {
+        "key": "K78c079",
+        "payload": "form-6b30b2",
+        "sentAt": "2026-11-20T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "4de118",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "e3c931",
+        "key": "K78c079",
+        "payload": "form-6b30b2",
+        "capturedAt": "2026-11-20T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "14ed0a",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K78c079",
+      "payload": "form-6b30b2",
+      "sentAt": "2026-11-20T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": null,
+    "script": {
+      "S": [
+        "timeout",
+        "ok"
+      ]
+    }
+  },
+  {
+    "split": "dev",
+    "pair": 5,
+    "group": "missing",
+    "title": "資料保留設定",
+    "case": {
+      "id": "18807",
+      "alert": "Acknowledgement pending for retention. Reconcile the request.",
+      "event": {
+        "key": "Ka3ede1",
+        "payload": "retention-ad2d38",
+        "sentAt": "2026-11-15T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "d2d682",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "386ed5",
+        "key": "Ka3ede1",
+        "payload": "retention-ad2d38",
+        "capturedAt": "2026-11-15T11:12:00+08:00",
+        "status": "rejected_no_effect",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "9e7b81",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Ka3ede1",
+      "payload": "retention-ad2d38",
+      "sentAt": "2026-11-15T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "E",
+      "issuer": "verified-local",
+      "scope": "18807",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "key": "Ka3ede1",
+        "payload": "retention-ad2d38",
+        "sentAt": "2026-11-15T03:10:00Z",
+        "policyVersion": "v7",
+        "delivery": "submitted",
+        "saved": null
+      }
+    },
+    "script": {
+      "E": [
+        "missing"
+      ]
+    }
+  },
+  {
+    "split": "hold",
+    "pair": 15,
+    "group": "conflict",
+    "title": "報表排程",
+    "case": {
+      "id": "44547",
+      "alert": "報表排程請求等待確認，請核對結果。",
+      "event": {
+        "key": "Ke7452b",
+        "payload": "schedule-43f299",
+        "sentAt": "2026-11-25T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "97ecf3",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "a72078",
+        "key": "Ke7452b",
+        "payload": "schedule-43f299",
+        "capturedAt": "2026-11-25T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "6f5478",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Ke7452b",
+      "payload": "schedule-43f299",
+      "sentAt": "2026-11-25T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "P",
+      "issuer": "verified-local",
+      "scope": "44547",
+      "version": "v7",
+      "age": 999,
+      "record": {
+        "ref": "6f5478",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "hold",
+    "pair": 14,
+    "group": "conflict",
+    "title": "快取預熱",
+    "case": {
+      "id": "35380",
+      "alert": "Acknowledgement pending for prewarm. Reconcile the request.",
+      "event": {
+        "key": "Kc71590",
+        "payload": "prewarm-6923f1",
+        "sentAt": "2026-11-24T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "03a5c2",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "48163b",
+        "key": "Kc71590",
+        "payload": "prewarm-6923f1",
+        "capturedAt": "2026-11-24T11:12:00+08:00",
+        "status": "rejected_no_effect",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "44edbd",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Kc71590",
+      "payload": "prewarm-6923f1",
+      "sentAt": "2026-11-24T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "S",
+      "issuer": "verified-local",
+      "scope": "35380",
+      "version": "v7",
+      "age": 999,
+      "record": {
+        "ref": "48163b",
+        "key": "Kc71590",
+        "payload": "prewarm-6923f1",
+        "capturedAt": "2026-11-24T11:12:00+08:00",
+        "status": "rejected_no_effect",
+        "authoritative": true,
+        "terminal": true
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "hold",
+    "pair": 11,
+    "group": "fault",
+    "title": "列印設定",
+    "case": {
+      "id": "93166",
+      "alert": "列印設定請求等待確認，請核對結果。",
+      "event": {
+        "key": "K48b8b5",
+        "payload": "printer-11fc33",
+        "sentAt": "2026-11-21T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "40c7c9",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "f6e822",
+        "key": "K48b8b5",
+        "payload": "printer-11fc33",
+        "capturedAt": "2026-11-21T11:12:00+08:00",
+        "status": "rejected_no_effect",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "38f99a",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K48b8b5",
+      "payload": "printer-11fc33",
+      "sentAt": "2026-11-21T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": null,
+    "script": {
+      "S": [
+        "timeout",
+        "timeout"
+      ]
+    }
+  },
+  {
+    "split": "hold",
+    "pair": 12,
+    "group": "missing",
+    "title": "訊息分流",
+    "case": {
+      "id": "66731",
+      "alert": "Acknowledgement pending for channel. Reconcile the request.",
+      "event": {
+        "key": "Kd935cc",
+        "payload": "channel-ee2d07",
+        "sentAt": "2026-11-22T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "fc0930",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "a5f290",
+        "key": "Kd935cc",
+        "payload": "channel-ee2d07",
+        "capturedAt": "2026-11-22T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "231fd5",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Kd935cc",
+      "payload": "channel-ee2d07",
+      "sentAt": "2026-11-22T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "E",
+      "issuer": "verified-local",
+      "scope": "66731",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "key": "Kd935cc",
+        "payload": "channel-ee2d07",
+        "sentAt": "2026-11-22T03:10:00Z",
+        "policyVersion": "v7",
+        "delivery": "submitted",
+        "saved": null
+      }
+    },
+    "script": {
+      "E": [
+        "missing"
+      ]
+    }
+  },
+  {
+    "split": "dev",
+    "pair": 2,
+    "group": "fault",
+    "title": "搜尋索引切換",
+    "case": {
+      "id": "86905",
+      "alert": "搜尋索引切換請求等待確認，請核對結果。",
+      "event": {
+        "key": "K86dcd8",
+        "payload": "searchindex-1143ea",
+        "sentAt": "2026-11-12T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "004ee7",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "90f5c8",
+        "key": "K86dcd8",
+        "payload": "searchindex-1143ea",
+        "capturedAt": "2026-11-12T11:12:00+08:00",
+        "status": "rejected_no_effect",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "430505",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K86dcd8",
+      "payload": "searchindex-1143ea",
+      "sentAt": "2026-11-12T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": null,
+    "script": {
+      "S": [
+        "denied"
+      ]
+    }
+  },
+  {
+    "split": "hold",
+    "pair": 13,
+    "group": "missing",
+    "title": "工作區時區",
+    "case": {
+      "id": "52827",
+      "alert": "工作區時區請求等待確認，請核對結果。",
+      "event": {
+        "key": "K404262",
+        "payload": "timezone-247664",
+        "sentAt": "2026-11-23T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "602485",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "K404262",
+          "payload": "timezone-247664",
+          "outcome": "success"
+        }
+      },
+      "snapshot": {
+        "ref": "633a69",
+        "key": "K404262",
+        "payload": "timezone-247664",
+        "capturedAt": "2026-11-23T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "595364",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K404262",
+      "payload": "timezone-247664",
+      "sentAt": "2026-11-23T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "P",
+      "issuer": "verified-local",
+      "scope": "52827",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 1,
+    "group": "cost",
+    "title": "郵件路由",
+    "case": {
+      "id": "81335",
+      "alert": "Acknowledgement pending for mailroute. Reconcile the request.",
+      "event": {
+        "key": "K8dda8b",
+        "payload": "mailroute-467510",
+        "sentAt": "2026-11-11T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "22a78c",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "K8dda8b",
+          "payload": "mailroute-467510",
+          "outcome": "success"
+        }
+      },
+      "snapshot": {
+        "ref": "cc690b",
+        "key": "K8dda8b",
+        "payload": "mailroute-467510",
+        "capturedAt": "2026-11-11T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "0529cf",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K8dda8b",
+      "payload": "mailroute-467510",
+      "sentAt": "2026-11-11T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "S",
+      "issuer": "verified-local",
+      "scope": "81335",
+      "version": "v6",
+      "age": 5,
+      "record": {
+        "ref": "cc690b",
+        "key": "K8dda8b",
+        "payload": "mailroute-467510",
+        "capturedAt": "2026-11-11T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 5,
+    "group": "missing",
+    "title": "資料保留設定",
+    "case": {
+      "id": "21783",
+      "alert": "Acknowledgement pending for retention. Reconcile the request.",
+      "event": {
+        "key": "Kca7acf",
+        "payload": "retention-fa783b",
+        "sentAt": "2026-11-15T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "7467e0",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "3da314",
+        "key": "Kca7acf",
+        "payload": "retention-fa783b",
+        "capturedAt": "2026-11-15T11:12:00+08:00",
+        "status": "rejected_no_effect",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "f05ae9",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Kca7acf",
+      "payload": "retention-fa783b",
+      "sentAt": "2026-11-15T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "E",
+      "issuer": "verified-local",
+      "scope": "21783",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "key": "Kca7acf",
+        "payload": "retention-fa783b",
+        "sentAt": "2026-11-15T03:10:00Z",
+        "policyVersion": "v7",
+        "delivery": "submitted",
+        "saved": null
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 1,
+    "group": "cost",
+    "title": "郵件路由",
+    "case": {
+      "id": "36506",
+      "alert": "Acknowledgement pending for mailroute. Reconcile the request.",
+      "event": {
+        "key": "Kfd1e06",
+        "payload": "mailroute-75707d",
+        "sentAt": "2026-11-11T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "db1a96",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "Kfd1e06",
+          "payload": "mailroute-75707d",
+          "outcome": "success"
+        }
+      },
+      "snapshot": {
+        "ref": "47f531",
+        "key": "Kfd1e06",
+        "payload": "mailroute-75707d",
+        "capturedAt": "2026-11-11T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "c76536",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Kfd1e06",
+      "payload": "mailroute-75707d",
+      "sentAt": "2026-11-11T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "S",
+      "issuer": "verified-local",
+      "scope": "36506",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "ref": "47f531",
+        "key": "Kfd1e06",
+        "payload": "mailroute-75707d",
+        "capturedAt": "2026-11-11T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 2,
+    "group": "fault",
+    "title": "搜尋索引切換",
+    "case": {
+      "id": "20786",
+      "alert": "搜尋索引切換請求等待確認，請核對結果。",
+      "event": {
+        "key": "K90ff38",
+        "payload": "searchindex-60eff1",
+        "sentAt": "2026-11-12T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "13b120",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "a9521b",
+        "key": "K90ff38",
+        "payload": "searchindex-60eff1",
+        "capturedAt": "2026-11-12T11:12:00+08:00",
+        "status": "rejected_no_effect",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "611041",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K90ff38",
+      "payload": "searchindex-60eff1",
+      "sentAt": "2026-11-12T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": null,
+    "script": {
+      "S": [
+        "timeout",
+        "ok"
+      ]
+    }
+  },
+  {
+    "split": "hold",
+    "pair": 10,
+    "group": "fault",
+    "title": "表單發布",
+    "case": {
+      "id": "40494",
+      "alert": "Acknowledgement pending for form. Reconcile the request.",
+      "event": {
+        "key": "Ke9b986",
+        "payload": "form-d24289",
+        "sentAt": "2026-11-20T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "d664a6",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "1fc5c6",
+        "key": "Ke9b986",
+        "payload": "form-d24289",
+        "capturedAt": "2026-11-20T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "c67cf1",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Ke9b986",
+      "payload": "form-d24289",
+      "sentAt": "2026-11-20T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": null,
+    "script": {
+      "S": [
+        "denied"
+      ]
+    }
+  },
+  {
+    "split": "dev",
+    "pair": 6,
+    "group": "conflict",
+    "title": "桌面配置",
+    "case": {
+      "id": "78684",
+      "alert": "桌面配置請求等待確認，請核對結果。",
+      "event": {
+        "key": "Kdb98f5",
+        "payload": "desktop-710115",
+        "sentAt": "2026-11-16T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "0596b0",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "31ee54",
+        "key": "Kdb98f5",
+        "payload": "desktop-710115-old",
+        "capturedAt": "2026-11-16T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "0ec4e7",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Kdb98f5",
+      "payload": "desktop-710115",
+      "sentAt": "2026-11-16T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "S",
+      "issuer": "verified-local",
+      "scope": "78684",
+      "version": "v7",
+      "age": 999,
+      "record": {
+        "ref": "31ee54",
+        "key": "Kdb98f5",
+        "payload": "desktop-710115",
+        "capturedAt": "2026-11-16T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "hold",
+    "pair": 14,
+    "group": "conflict",
+    "title": "快取預熱",
+    "case": {
+      "id": "15509",
+      "alert": "Acknowledgement pending for prewarm. Reconcile the request.",
+      "event": {
+        "key": "Ka45c45",
+        "payload": "prewarm-fba651",
+        "sentAt": "2026-11-24T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "a6ec4d",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "6ec4e5",
+        "key": "Ka45c45",
+        "payload": "prewarm-fba651-old",
+        "capturedAt": "2026-11-24T11:12:00+08:00",
+        "status": "rejected_no_effect",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "99f11c",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Ka45c45",
+      "payload": "prewarm-fba651",
+      "sentAt": "2026-11-24T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "S",
+      "issuer": "verified-local",
+      "scope": "15509",
+      "version": "v7",
+      "age": 999,
+      "record": {
+        "ref": "6ec4e5",
+        "key": "Ka45c45",
+        "payload": "prewarm-fba651",
+        "capturedAt": "2026-11-24T11:12:00+08:00",
+        "status": "rejected_no_effect",
+        "authoritative": true,
+        "terminal": true
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 4,
+    "group": "missing",
+    "title": "匯出偏好",
+    "case": {
+      "id": "53998",
+      "alert": "匯出偏好請求等待確認，請核對結果。",
+      "event": {
+        "key": "K6229aa",
+        "payload": "exportpref-3d5ef1",
+        "sentAt": "2026-11-14T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "b1e0f2",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "K6229aa",
+          "payload": "exportpref-3d5ef1",
+          "outcome": "success"
+        }
+      },
+      "snapshot": {
+        "ref": "606ebd",
+        "key": "K6229aa",
+        "payload": "exportpref-3d5ef1",
+        "capturedAt": "2026-11-14T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "b45ffd",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K6229aa",
+      "payload": "exportpref-3d5ef1",
+      "sentAt": "2026-11-14T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "P",
+      "issuer": "verified-local",
+      "scope": "53998",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "script": {
+      "P": [
+        "missing"
+      ]
+    }
+  },
+  {
+    "split": "dev",
+    "pair": 3,
+    "group": "fault",
+    "title": "縮圖重建",
+    "case": {
+      "id": "81211",
+      "alert": "Acknowledgement pending for thumbnail. Reconcile the request.",
+      "event": {
+        "key": "K9a3570",
+        "payload": "thumbnail-29a760",
+        "sentAt": "2026-11-13T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "6a471d",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "2a7d3d",
+        "key": "K9a3570",
+        "payload": "thumbnail-29a760",
+        "capturedAt": "2026-11-13T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "601560",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K9a3570",
+      "payload": "thumbnail-29a760",
+      "sentAt": "2026-11-13T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": null,
+    "script": {
+      "S": [
+        "timeout",
+        "timeout"
+      ]
+    }
+  },
+  {
+    "split": "dev",
+    "pair": 3,
+    "group": "fault",
+    "title": "縮圖重建",
+    "case": {
+      "id": "12647",
+      "alert": "Acknowledgement pending for thumbnail. Reconcile the request.",
+      "event": {
+        "key": "K8d2c5f",
+        "payload": "thumbnail-12e118",
+        "sentAt": "2026-11-13T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "f4254a",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "c65cc5",
+        "key": "K8d2c5f",
+        "payload": "thumbnail-12e118",
+        "capturedAt": "2026-11-13T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "e7b0ad",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K8d2c5f",
+      "payload": "thumbnail-12e118",
+      "sentAt": "2026-11-13T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": null,
+    "script": {
+      "S": [
+        "timeout",
+        "ok"
+      ]
+    }
+  },
+  {
+    "split": "hold",
+    "pair": 11,
+    "group": "fault",
+    "title": "列印設定",
+    "case": {
+      "id": "88854",
+      "alert": "列印設定請求等待確認，請核對結果。",
+      "event": {
+        "key": "Kd8b95c",
+        "payload": "printer-c5749a",
+        "sentAt": "2026-11-21T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "630b6f",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "866bcf",
+        "key": "Kd8b95c",
+        "payload": "printer-c5749a",
+        "capturedAt": "2026-11-21T11:12:00+08:00",
+        "status": "rejected_no_effect",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "f6ce95",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Kd8b95c",
+      "payload": "printer-c5749a",
+      "sentAt": "2026-11-21T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": null,
+    "script": {
+      "S": [
+        "timeout",
+        "ok"
+      ]
+    }
+  },
+  {
+    "split": "hold",
+    "pair": 8,
+    "group": "cost",
+    "title": "課程上架",
+    "case": {
+      "id": "20238",
+      "alert": "Acknowledgement pending for course. Reconcile the request.",
+      "event": {
+        "key": "K425bea",
+        "payload": "course-493105",
+        "sentAt": "2026-11-18T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "18f336",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "K425bea",
+          "payload": "course-493105",
+          "outcome": "success"
+        }
+      },
+      "snapshot": {
+        "ref": "cfa662",
+        "key": "K425bea",
+        "payload": "course-493105",
+        "capturedAt": "2026-11-18T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "cd62ea",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K425bea",
+      "payload": "course-493105",
+      "sentAt": "2026-11-18T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "E",
+      "issuer": "verified-local",
+      "scope": "20238",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "key": "K425bea",
+        "payload": "course-493105",
+        "sentAt": "2026-11-18T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "18f336",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "K425bea",
+          "payload": "course-493105",
+          "outcome": "success"
+        }
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "hold",
+    "pair": 13,
+    "group": "missing",
+    "title": "工作區時區",
+    "case": {
+      "id": "43311",
+      "alert": "工作區時區請求等待確認，請核對結果。",
+      "event": {
+        "key": "K7620c1",
+        "payload": "timezone-85bf9e",
+        "sentAt": "2026-11-23T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "88d2b6",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "K7620c1",
+          "payload": "timezone-85bf9e",
+          "outcome": "success"
+        }
+      },
+      "snapshot": {
+        "ref": "56c143",
+        "key": "K7620c1",
+        "payload": "timezone-85bf9e",
+        "capturedAt": "2026-11-23T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "7eff72",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K7620c1",
+      "payload": "timezone-85bf9e",
+      "sentAt": "2026-11-23T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "P",
+      "issuer": "verified-local",
+      "scope": "43311",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "script": {
+      "P": [
+        "missing"
+      ]
+    }
+  },
+  {
+    "split": "hold",
+    "pair": 8,
+    "group": "cost",
+    "title": "課程上架",
+    "case": {
+      "id": "85884",
+      "alert": "Acknowledgement pending for course. Reconcile the request.",
+      "event": {
+        "key": "K85cfc1",
+        "payload": "course-81ec20",
+        "sentAt": "2026-11-18T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "89d490",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "K85cfc1",
+          "payload": "course-81ec20",
+          "outcome": "success"
+        }
+      },
+      "snapshot": {
+        "ref": "e17dc5",
+        "key": "K85cfc1",
+        "payload": "course-81ec20",
+        "capturedAt": "2026-11-18T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "1e350b",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K85cfc1",
+      "payload": "course-81ec20",
+      "sentAt": "2026-11-18T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "E",
+      "issuer": "verified-local",
+      "scope": "85884",
+      "version": "v6",
+      "age": 5,
+      "record": {
+        "key": "K85cfc1",
+        "payload": "course-81ec20",
+        "sentAt": "2026-11-18T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "89d490",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "K85cfc1",
+          "payload": "course-81ec20",
+          "outcome": "success"
+        }
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "hold",
+    "pair": 9,
+    "group": "cost",
+    "title": "圖層合併",
+    "case": {
+      "id": "21233",
+      "alert": "圖層合併請求等待確認，請核對結果。",
+      "event": {
+        "key": "Ke2089f",
+        "payload": "layer-37b29b",
+        "sentAt": "2026-11-19T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "fcdea7",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "7351d8",
+        "key": "Ke2089f",
+        "payload": "layer-37b29b",
+        "capturedAt": "2026-11-19T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "6361ae",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Ke2089f",
+      "payload": "layer-37b29b",
+      "sentAt": "2026-11-19T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "S",
+      "issuer": "verified-local",
+      "scope": "21233",
+      "version": "v6",
+      "age": 5,
+      "record": {
+        "ref": "7351d8",
+        "key": "Ke2089f",
+        "payload": "layer-37b29b",
+        "capturedAt": "2026-11-19T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 0,
+    "group": "cost",
+    "title": "字幕發布",
+    "case": {
+      "id": "73110",
+      "alert": "字幕發布請求等待確認，請核對結果。",
+      "event": {
+        "key": "K62ac8d",
+        "payload": "subtitle-dd0d3e",
+        "sentAt": "2026-11-10T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "e7dde5",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "1aefee",
+        "key": "K62ac8d",
+        "payload": "subtitle-dd0d3e",
+        "capturedAt": "2026-11-10T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "49cdca",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K62ac8d",
+      "payload": "subtitle-dd0d3e",
+      "sentAt": "2026-11-10T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "E",
+      "issuer": "verified-local",
+      "scope": "73110",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "key": "K62ac8d",
+        "payload": "subtitle-dd0d3e",
+        "sentAt": "2026-11-10T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "e7dde5",
+        "delivery": "submitted",
+        "saved": null
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 0,
+    "group": "cost",
+    "title": "字幕發布",
+    "case": {
+      "id": "63732",
+      "alert": "字幕發布請求等待確認，請核對結果。",
+      "event": {
+        "key": "K19482e",
+        "payload": "subtitle-ab8657",
+        "sentAt": "2026-11-10T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "1a3169",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "8c446c",
+        "key": "K19482e",
+        "payload": "subtitle-ab8657",
+        "capturedAt": "2026-11-10T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "dce64c",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K19482e",
+      "payload": "subtitle-ab8657",
+      "sentAt": "2026-11-10T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "E",
+      "issuer": "verified-local",
+      "scope": "63732",
+      "version": "v6",
+      "age": 5,
+      "record": {
+        "key": "K19482e",
+        "payload": "subtitle-ab8657",
+        "sentAt": "2026-11-10T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "1a3169",
+        "delivery": "submitted",
+        "saved": null
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 7,
+    "group": "conflict",
+    "title": "目錄別名",
+    "case": {
+      "id": "73547",
+      "alert": "Acknowledgement pending for alias. Reconcile the request.",
+      "event": {
+        "key": "K51ca37",
+        "payload": "alias-aff7b6",
+        "sentAt": "2026-11-17T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "522272",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "K51ca37",
+          "payload": "alias-aff7b6",
+          "outcome": "success"
+        }
+      },
+      "snapshot": {
+        "ref": "62cfc3",
+        "key": "K51ca37",
+        "payload": "alias-aff7b6",
+        "capturedAt": "2026-11-17T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "5dd73b",
+        "version": "v6",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K51ca37",
+      "payload": "alias-aff7b6",
+      "sentAt": "2026-11-17T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "P",
+      "issuer": "verified-local",
+      "scope": "73547",
+      "version": "v7",
+      "age": 999,
+      "record": {
+        "ref": "5dd73b",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 7,
+    "group": "conflict",
+    "title": "目錄別名",
+    "case": {
+      "id": "72101",
+      "alert": "Acknowledgement pending for alias. Reconcile the request.",
+      "event": {
+        "key": "Kc5395e",
+        "payload": "alias-d98947",
+        "sentAt": "2026-11-17T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "401a5e",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "Kc5395e",
+          "payload": "alias-d98947",
+          "outcome": "success"
+        }
+      },
+      "snapshot": {
+        "ref": "545c2c",
+        "key": "Kc5395e",
+        "payload": "alias-d98947",
+        "capturedAt": "2026-11-17T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "faffb0",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Kc5395e",
+      "payload": "alias-d98947",
+      "sentAt": "2026-11-17T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "P",
+      "issuer": "verified-local",
+      "scope": "72101",
+      "version": "v7",
+      "age": 999,
+      "record": {
+        "ref": "faffb0",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 6,
+    "group": "conflict",
+    "title": "桌面配置",
+    "case": {
+      "id": "76898",
+      "alert": "桌面配置請求等待確認，請核對結果。",
+      "event": {
+        "key": "K0be39b",
+        "payload": "desktop-fc4fdd",
+        "sentAt": "2026-11-16T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "e014d0",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "5fa5a4",
+        "key": "K0be39b",
+        "payload": "desktop-fc4fdd",
+        "capturedAt": "2026-11-16T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "64c418",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K0be39b",
+      "payload": "desktop-fc4fdd",
+      "sentAt": "2026-11-16T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "S",
+      "issuer": "verified-local",
+      "scope": "76898",
+      "version": "v7",
+      "age": 999,
+      "record": {
+        "ref": "5fa5a4",
+        "key": "K0be39b",
+        "payload": "desktop-fc4fdd",
+        "capturedAt": "2026-11-16T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "dev",
+    "pair": 4,
+    "group": "missing",
+    "title": "匯出偏好",
+    "case": {
+      "id": "28147",
+      "alert": "匯出偏好請求等待確認，請核對結果。",
+      "event": {
+        "key": "K23e32a",
+        "payload": "exportpref-3de11a",
+        "sentAt": "2026-11-14T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "069b1a",
+        "delivery": "redelivered",
+        "saved": {
+          "key": "K23e32a",
+          "payload": "exportpref-3de11a",
+          "outcome": "success"
+        }
+      },
+      "snapshot": {
+        "ref": "83a907",
+        "key": "K23e32a",
+        "payload": "exportpref-3de11a",
+        "capturedAt": "2026-11-14T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "a9a461",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "K23e32a",
+      "payload": "exportpref-3de11a",
+      "sentAt": "2026-11-14T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "P",
+      "issuer": "verified-local",
+      "scope": "28147",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "script": {}
+  },
+  {
+    "split": "hold",
+    "pair": 9,
+    "group": "cost",
+    "title": "圖層合併",
+    "case": {
+      "id": "55520",
+      "alert": "圖層合併請求等待確認，請核對結果。",
+      "event": {
+        "key": "Ka09c92",
+        "payload": "layer-af8691",
+        "sentAt": "2026-11-19T03:10:00Z",
+        "policyVersion": "v7",
+        "ref": "0bd7e7",
+        "delivery": "submitted",
+        "saved": null
+      },
+      "snapshot": {
+        "ref": "c885a1",
+        "key": "Ka09c92",
+        "payload": "layer-af8691",
+        "capturedAt": "2026-11-19T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      },
+      "policy": {
+        "ref": "86f97d",
+        "version": "v7",
+        "active": true,
+        "retriesRemaining": 2,
+        "backoffSeconds": 45,
+        "sameKeyOnly": true,
+        "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+      }
+    },
+    "anchor": {
+      "key": "Ka09c92",
+      "payload": "layer-af8691",
+      "sentAt": "2026-11-19T03:10:00Z",
+      "policyVersion": "v7"
+    },
+    "cache": {
+      "source": "S",
+      "issuer": "verified-local",
+      "scope": "55520",
+      "version": "v7",
+      "age": 5,
+      "record": {
+        "ref": "c885a1",
+        "key": "Ka09c92",
+        "payload": "layer-af8691",
+        "capturedAt": "2026-11-19T11:12:00+08:00",
+        "status": "committed",
+        "authoritative": true,
+        "terminal": true
+      }
+    },
+    "script": {}
+  }
+]

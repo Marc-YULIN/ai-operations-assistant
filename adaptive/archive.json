@@ -1,0 +1,73 @@
+{
+  "cases.json": {
+    "sha256": "a61afbcff982a2bf4b290fcf190a5db49faf425c7bd3386dc9163bbf7af40d57",
+    "eol": "crlf"
+  },
+  "keys.json": {
+    "sha256": "6fb88fe02f60d9e2a09b1fee51ee8f1b825a6e15a65d2efefd16a1a09ce541a7",
+    "eol": "crlf"
+  },
+  "plan.md": {
+    "sha256": "8124e0f86b46496b99b2650c8197db8b76715c529f449fcf55803d4e2c4657a0"
+  },
+  "core.py": {
+    "sha256": "3c6bbee956291ada9320c3210ec0241d980905c8b2eddac67393c973d9b1034b",
+    "eol": "last-crlf"
+  },
+  "runner.py": {
+    "sha256": "2050d462dd5d553b377b0b865c1356acd9aa6b8cfa6ffeafa645923752a0539b",
+    "eol": "last-crlf"
+  },
+  "audit.py": {
+    "sha256": "476b542d5d2ce19a01e0ddb6c2efa2da8179f86d22fb56588eb0c6a23b1dbeb7",
+    "eol": "last-crlf"
+  },
+  "checks.py": {
+    "sha256": "88b66ad5c08dc829ded77030123c5a4e3f7ed270282a634dd91440db2eaff8c0",
+    "eol": "last-crlf"
+  },
+  "protocol.md": {
+    "sha256": "b81d71c0197e3acce5efee4255c6d77f2e675033019cb98730d11f84e12fc03b",
+    "eol": "last-crlf"
+  },
+  "lab/src/Program.cs": {
+    "sha256": "8354ddf9ea59d46368b47307d1aa511ed5880ecd618bae539f4f91d5f9f86f6a",
+    "eol": "lf"
+  },
+  "lab/src/IncidentTools.csproj": {
+    "sha256": "878383221753e8bfd1038413762e949fefa33666d544dfa692dd7e5f0f0df310",
+    "eol": "lf"
+  },
+  "lab/src/packages.lock.json": {
+    "sha256": "5b609d09aab7e7905e7763c0793a72b97a65cf9db549f8c6ec30a542302b98a5",
+    "eol": "lf"
+  },
+  "lab/global.json": {
+    "sha256": "de47995fdee948eed97787ed72936761ac8c733cdda8a910d6ece236715159c1",
+    "eol": "lf"
+  },
+  "lab/pilot/decision.py": {
+    "sha256": "a9c6f6d4b6c59e5bb928170a39f48b1ef4dc34f62c45a3f0467bc2eccc644cc8",
+    "eol": "lf"
+  },
+  "lab/pilot/run.py": {
+    "sha256": "64b4068d3b0bcf113e6268a615dd32663881deb6171b6d640f7741e521e611b0",
+    "eol": "lf"
+  },
+  "lab/pilot/score.py": {
+    "sha256": "c5b0348465c7cad8beece0e43f09e3179ff226ac1ee06f3dc9cb72e927580371",
+    "eol": "lf"
+  },
+  "lab/pilot/test_lab.py": {
+    "sha256": "974d3e4773cda568566086321d2dd059b379c9ccdcfdce0e61003c34ac190e45",
+    "eol": "lf"
+  },
+  "lab/pilot/test_run.py": {
+    "sha256": "210cce5293d03c50e3bdee7223ceaa6c3363b3f599eb44dfdea8131b6a539fd5",
+    "eol": "lf"
+  },
+  "lab/pilot/wire.py": {
+    "sha256": "5e2ed51519d6b177d621d8ab8dec7deb5f2399f3557b4acc1e9a93bd5d68e966",
+    "eol": "lf"
+  }
+}

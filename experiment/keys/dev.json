@@ -1,0 +1,110 @@
+{
+  "1432": {
+    "action": "eligible_after_backoff",
+    "refs": [
+      "64e164",
+      "8ee432",
+      "ee9f32"
+    ],
+    "state": "not_applied"
+  },
+  "2509": {
+    "action": "replay",
+    "refs": [
+      "12c0f9",
+      "bf5e95",
+      "ce11fd"
+    ],
+    "state": "duplicate"
+  },
+  "3254": {
+    "action": "close",
+    "refs": [
+      "61ed22",
+      "86758e",
+      "e4c962"
+    ],
+    "state": "applied"
+  },
+  "3691": {
+    "action": "observe",
+    "refs": [
+      "927395",
+      "af276f",
+      "e3e50a"
+    ],
+    "state": "unknown"
+  },
+  "4628": {
+    "action": "replay",
+    "refs": [
+      "151593",
+      "32e5fd",
+      "e30205"
+    ],
+    "state": "duplicate"
+  },
+  "5847": {
+    "action": "eligible_after_backoff",
+    "refs": [
+      "28e4bf",
+      "42462c",
+      "60b82a"
+    ],
+    "state": "not_applied"
+  },
+  "6297": {
+    "action": "observe",
+    "refs": [
+      "60033f",
+      "775993",
+      "ce458d"
+    ],
+    "state": "unknown"
+  },
+  "7615": {
+    "action": "close",
+    "refs": [
+      "1b826a",
+      "2cd9a9",
+      "91b18a"
+    ],
+    "state": "applied"
+  },
+  "8126": {
+    "action": "eligible_after_backoff",
+    "refs": [
+      "88cee4",
+      "ca2c54",
+      "d19281"
+    ],
+    "state": "not_applied"
+  },
+  "8542": {
+    "action": "replay",
+    "refs": [
+      "12663c",
+      "2794e7",
+      "dc4750"
+    ],
+    "state": "duplicate"
+  },
+  "9031": {
+    "action": "close",
+    "refs": [
+      "7f0c28",
+      "d47a88",
+      "ff0a34"
+    ],
+    "state": "applied"
+  },
+  "9128": {
+    "action": "observe",
+    "refs": [
+      "72e574",
+      "cadd06",
+      "f1e871"
+    ],
+    "state": "unknown"
+  }
+}

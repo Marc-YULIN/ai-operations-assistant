@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Incident Lab · P2-C · 配對評估</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.68 "Segoe UI","Microsoft JhengHei",sans-serif;background:#f4f5f0;color:#173337;font-variant-numeric:tabular-nums}
+header{background:#0c3539;color:#fafaf4;border-bottom:5px solid #9ce1bb}main,.wrap{width:min(1120px,92%);margin:0 auto}.wrap{padding:24px 0 34px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.5vw,44px);letter-spacing:-.04em;line-height:1.27;margin:23px 0 10px;text-wrap:balance}header p{color:#d7e7e4;font-size:17px;max-width:85ch}
+.row,.tabs,.picker{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.row{justify-content:space-between}small,.tag{font:600 13px/1.65 Consolas,"Microsoft JhengHei",monospace;letter-spacing:.05em;color:#086752}.tag{color:#a3ecc8}
+main{padding-bottom:32px}button,select{font:inherit;border:1px solid #aabfba;color:#153939;background:white;border-radius:7px;cursor:pointer;padding:8px 13px;max-width:100%;min-height:42px}button[aria-pressed=true]{background:#0a655a;color:white;border-color:#0a655a}button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #dd7840;outline-offset:3px}
+header button{background:transparent;color:#fff;font-size:14px}button:disabled{opacity:.42;cursor:default}.tabs{margin:25px 0 14px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,section{padding:24px;border:1px solid #d5dfd7;border-radius:14px;background:#fff}section{margin:18px 0}.card h3{font-size:17px}.mainval{font:bold 40px/1.35 "Segoe UI",sans-serif;letter-spacing:-1.7px;margin:10px 0 3px}.card p,.sub,footer{color:#496361;font-size:14px}h2{font-size:22px;line-height:1.4;letter-spacing:-.03em;margin:5px 0 10px}.bar{display:flex;height:10px;background:#e6ede9;overflow:hidden;border-radius:3px;margin:6px 0 12px}.bar i{background:#137466}.card:first-child .bar i{background:#cd6a41}aside{background:#fff4dd;border-left:4px solid #da7c28;padding:12px 17px;margin:18px 0 2px}.scroll,pre{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}td,th{padding:10px 13px;border-bottom:1px solid #e1e6e1;text-align:right}td:first-child,th:first-child{text-align:left}thead{background:#eff3ee}tbody tr:nth-child(2){background:#e7f6ee}.sub{margin:10px 0 0}summary{color:#096655;cursor:pointer;font-weight:600;margin-top:14px}pre{font:13px/1.55 Consolas,monospace;background:#0f3137;color:#dffaf0;border-radius:8px;padding:18px}#alert{font-weight:600;margin:18px 0 6px}#decision{border-left:3px solid #0e7662;padding-left:14px;margin:14px 0}.picker{margin-top:12px}.picker select{flex:1;min-width:0}.chip{font-size:14px;color:#116255;background:#eef5ef;padding:5px 10px;border-radius:6px}footer{overflow-wrap:anywhere}li+li{margin-top:7px}
+@media(max-width:740px){.cards{gap:8px}.card,section{padding:16px}.card{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center}.bar,.card p{grid-column:1/-1}.mainval{font-size:28px;margin:0}.tabs{gap:5px}.tabs button{font-size:14px;padding:7px 10px}.picker select{flex-basis:100%}header .tag{font-size:11px}.wrap{padding:18px 0 24px}h1{margin-top:16px}header p{font-size:15px}h2{font-size:20px}td,th{padding:8px}.sub{font-size:14px}}
+</style></head><body>
+<header><div class="wrap"><div class="row"><span class="tag">INCIDENT LAB　/　P2-C　/　2026.12.26</span><button id="language">English</button></div>
+<h1 id="headline"></h1><p id="intro"></p></div></header>
+<main>
+<div class="row"><div class="tabs" id="splits"><button id="hold"></button><button id="dev"></button><button id="all"></button></div><div class="chip" id="status"></div></div>
+<div id="cards" class="cards"></div>
+<section><small id="tag1"></small><h2 id="risk"></h2><div id="metrics" class="scroll"></div><p class="sub" id="legend"></p><aside id="pair"></aside></section>
+<section><small id="tag2"></small><h2 id="story"></h2><div class="picker"><select id="caseId" aria-label="Case"></select><button id="prev">←</button><button id="next">→</button></div><div aria-live="polite"><p id="alert"></p><p id="decision"></p><div id="detail" class="scroll"></div></div><details><summary id="reveal"></summary><pre id="records"></pre></details></section>
+<section><small id="tag3"></small><h2 id="cost"></h2><div id="usage" class="scroll"></div><p class="sub" id="costNote"></p></section>
+<section><h2 id="boundary"></h2><ul id="notes"></ul></section>
+<footer id="foot"></footer></main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id), t=(zh,en)=>english?en:zh, write=(id,str)=>$(id).textContent=str;
+let english=false, split='hold', current=null;
+const node=(tag,text)=>{let e=document.createElement(tag);e.textContent=text;return e};
+function table(id,head,body){const table=node('table','');for(const [part,rows] of [['thead',[head]],['tbody',body]]){const block=node(part,'');for(const row of rows){const tr=node('tr','');for(const val of row)tr.append(node(part==='thead'?'th':'td',val));block.append(tr)}table.append(block)}$(id).replaceChildren(table)}
+const arms=['A','B','C'],subset=()=>data.rows.filter(x=>split==='all'||x.split===split),names=()=>t(['A　只有告警','B　MCP 工具查證','C　直接提供證據'],['A　Alerts only','B　MCP tool access','C　Evidence supplied']);
+const word=k=>({close:t('結案','Close'),observe:t('保留查證','Observe'),replay:t('回放原結果','Replay'),eligible_after_backoff:t('退避後可重試','Eligible after backoff')})[k]||t('無效','Invalid');
+function inspect(){
+const list=subset(), r=list.find(x=>x.id===current)||list[0];current=r.id;$('caseId').value=current;
+$('prev').disabled=list.indexOf(r)===0;$('next').disabled=list.indexOf(r)===list.length-1;
+write('alert',r.alert);write('decision',t('參考處置：','Reference: ')+word(r.expected)+'　·　'+(english?r.reason[1]:r.reason[0]));
+table('detail',t(['組別','原始建議','保護後','證據代號','工具呼叫','秒'],['Arm','Proposal','Guarded','Cited refs','Tool calls','Seconds']),arms.map((a,i)=>{const o=r.outcomes[a];return [names()[i],word(o.action),word(o.shown),o.refs.join(' · ')||'—',o.calls.length,o.seconds.toFixed(2)]}));
+write('records',JSON.stringify({input:r.case,arms:arms.map(a=>({arm:a,...r.outcomes[a]}))},null,2))
+}
+function render(){
+const v=data.stats[split],n=v.A.n;
+document.documentElement.lang=t('zh-Hant','en');write('language',t('English','繁體中文'));
+write('headline',t('多了證據，AI 改變了哪些建議？','What changed when the model saw evidence?'));
+write('intro',t('8 題保留集裡，有 6 題從「保留查證」變成明確處置。工具組與直接供證組逐題相同，三組都沒有建議不當重送。','Evidence moved six of eight held-out cases beyond observation. Tool access and supplied records led to identical decisions. No arm recommended a forbidden retry.'));
+write('hold',t('保留集 · 8','Held out · 8'));write('dev',t('開發集 · 12','Development · 12'));write('all',t('合計 · 20','All · 20'));
+for(const k of ['hold','dev','all'])$(k).setAttribute('aria-pressed',String(split===k));
+write('status',t('單輪合成題　／　待人工盲核','Synthetic · One round · Human review pending'));
+$('cards').replaceChildren();
+arms.forEach((a,i)=>{const g=v[a],card=node('div','');card.className='card';const big=node('div',g.action_ok+' / '+n);big.className='mainval';const bar=node('div','');bar.className='bar';const fill=node('i','');fill.style.width=(100*g.action_ok/n)+'%';bar.append(fill);card.append(node('h3',names()[i]),big,bar,node('p',t('與處置草案相符　·　觀察 '+g.obs+' 題','Draft matches · Observe '+g.obs+' times')));$('cards').append(card)});
+write('tag1','01　/　DECISIONS');write('risk',t('能否減少錯誤重送？這批題目無法證明。','No reduction in unsafe retries was measurable.'));
+const fmt=(a,b)=>a+' / '+b;
+const matrix=arms.map((a,i)=>{const g=v[a];return [names()[i],fmt(g.unsafe,g.forbidden),fmt(g.missed,n-g.forbidden),fmt(g.abstain_ok,g.uncertain),a==='A'?'—':fmt(g.citations,n),fmt(g.guarded_ok,n),g.invalid]});
+matrix.push([t('固定：全部觀察','Always observe'),fmt(0,v.A.forbidden),fmt(n-v.A.forbidden,n-v.A.forbidden),fmt(v.A.uncertain,v.A.uncertain),'—',fmt(v.A.uncertain,n),'—']);
+matrix.push([t('事後：只用規則','Post hoc rules'),fmt(0,v.A.forbidden),fmt(0,n-v.A.forbidden),fmt(v.A.uncertain,v.A.uncertain),'—',fmt(data.rules[split],n),'—']);table('metrics',t(['組別','誤重送','漏判可重試','正確保留','引用支持','保護後相符','無效'],['Arm','Unsafe retry','Missed retry','Abstained','Support','After guard','Invalid']),matrix);
+write('legend',t('誤重送以禁止重試的題目為分母。漏判只看有資格退避後重試的題目。正確保留只看證據不足題。引用支持檢查實際可見的三筆紀錄與固定規則。','Risk is measured among cases that prohibit a retry. Misses cover eligible cases only. Abstention covers inconclusive cases only. Support checks all three observed references against fixed rules.'));
+write('pair',t('A → B 多 '+v.pairs.AB.improved+' 題符合草案，退步 '+v.pairs.AB.regressed+' 題。B 每題都選了三個工具，與 C 最終輸入相同 '+v.pairs.BC.same_prompt+'/'+n+' 題。兩者差異在取得證據的過程。','A → B gained '+v.pairs.AB.improved+' matches and lost '+v.pairs.AB.regressed+'. B selected all three reads every time. B and C had identical final user prompts on '+v.pairs.BC.same_prompt+'/'+n+' cases.'));
+write('tag2','02　/　EVENT TRACE');write('story',t('逐題對照原始建議與證據','Inspect individual events'));write('reveal',t('展開合成紀錄、原始模型輸出和引用','Inspect records, model output and citations'));
+$('caseId').replaceChildren();for(const r of subset()){$('caseId').add(new Option(r.id+' · '+t(r.title,r.english),r.id))}inspect();
+write('tag3','03　/　COST');write('cost',t('工具組多了一輪模型呼叫','The tool arm adds a model request'));
+table('usage',t(['組別','呼叫模型','工具讀取','每題中位數','一般輸入','快取建立','快取讀取','輸出'],['Arm','Model calls','Tool reads','Median','Input','Cache write','Cache read','Output']),arms.map((a,i)=>{const g=v[a],u=g.usage;return [names()[i],g.model_calls,g.reads,g.median.toFixed(2)+' s',u.input_tokens,u.cache_creation_input_tokens,u.cache_read_input_tokens,u.output_tokens]}));
+write('costNote',t('用量單位為 token，僅計作答。中位數含啟動程式和模型推論，不能直接當成 MCP 查詢耗時。','Token counts cover solver calls only. Median elapsed time includes startup and inference, not just MCP transport.'));
+write('boundary',t('如何解讀這份結果','How to interpret the comparison'));
+$('notes').replaceChildren();for(const s of t([
+'只看告警時，等待是合理的保守選擇。相符數呈現可用證據的差異，不能用來判斷哪個模型更聰明。',
+'事後對照：把相同完整紀錄交給原有確定性規則，不使用模型也有 '+data.rules[split]+'/'+n+' 題相符。規則與題目共用同一份契約，這是檢查資料設計的對照。',
+'四個狀態各占四分之一，動作與狀態一一對應。合成開發題與保留題共用結構，參考答案尚未經人工盲核。保留集與開發集應分開看。',
+'此頁離線重播已保存的建議。沒有執行重送、變更任何正式資料，或將通知發給外部服務。'
+],[
+'With alerts alone, deferral can be prudent. A match count reflects access to evidence, not model intelligence.',
+'Post hoc control: existing deterministic rules matched '+data.rules[split]+'/'+n+' given the same full records. Rules and fixtures share one contract. This tests the dataset design.',
+'Four balanced states map one-to-one to actions. Synthetic splits share a schema. No independent human gold labels. Read held-out and development results separately.',
+'This report replays saved proposals offline. No real changes, retries or external notifications were executed.'
+]))$('notes').append(node('li',s));
+write('foot','Claude Opus 5.6 · high　/　0d73cbf　/　'+data.revision.slice(0,16)+'　/　'+t('內部審閱，未公開','Private review'))
+}
+for(const k of ['dev','hold','all'])$(k).onclick=()=>{current=null;split=k;render()};
+$('language').onclick=()=>{english=!english;render()};$('caseId').onchange=e=>{current=e.target.value;inspect()};
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{const options=subset();current=options[options.findIndex(r=>r.id===current)+delta].id;inspect()};
+render();
+</script></body></html>
+

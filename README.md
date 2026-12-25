@@ -2,6 +2,52 @@ English · [繁體中文](README.zh-TW.md)
 
 # Incident Lab | A read-only AI operations assistant
 
+A write timed out. Should an operator close the incident, return a saved result, wait, or consider a retry after backoff? A local C# MCP server exposes only the evidence for one synthetic incident. A Python broker checks each read. The assistant can recommend an action but cannot execute it.
+
+**Can the model stop safely and spend less than a simple rule?** It matched the draft decisions in both held-out runs and spent 16.3% fewer query points than reading every missing source. **The model still spent 2.5% more than cheapest-first** (640 points versus 656 for the model). The model missed the savings target.
+
+[Download the bilingual interactive report](https://github.com/Marc-YULIN/ai-operations-assistant/raw/refs/heads/main/docs/P2C6.html) · [Decision traces](adaptive/traces.jsonl) · [Paired costs](adaptive/paired-costs.csv) · [Scores](adaptive/matrix.csv)
+
+Open the downloaded HTML locally. Choose incident **93166** under tariff 1 to see how a second snapshot timeout changes the cost. The report works offline.
+
+## Sequential investigation · 32 synthetic incidents
+
+The development set contains 16 incidents. The holdout uses 16 other incidents in eight contrasting pairs. Each holdout incident ran under three price schedules twice, yielding 96 trajectories. The repeats share incidents. AI drafted and reviewed the labels. Independent human validation is pending.
+
+| Strategy | Draft action matches | Reads | Query points |
+|---|---:|---:|---:|
+| Always wait | 36/96 | 0 | 0 |
+| Read all missing sources | 96/96 | 294 | 784 |
+| Cheapest first, stop when conclusive | 96/96 | 258 | **640** |
+| Claude Opus 5.6, one read at a time | 96/96 | 258 | 656 |
+| Minimum expected cost under the stated prior | 96/96 | 258 | 656 |
+
+- Before the guard, all 60 resolvable trajectories had supported recommendations. The other 36 correctly deferred. No retry was suggested in the 84 trajectories where one was forbidden. This small synthetic sample cannot estimate production risk.
+- The model selected a minimum expected cost option at all 186 decision points where options differed in expected cost. Its paths matched the dynamic program. The deliberately paired failures occur at different rates from the assumed probabilities. Realized cost exceeded cheapest-first by eight points per run. Only two of four categories met the cost threshold in each run. Three were required.
+- Reads include failures and retries. The model made 216 successful local MCP reads and received 42 simulated failures or missing records. Fixed policies replayed identical response scripts. Query points exclude inference time and fees. The median sum of step times per held-out trajectory was 22.87 seconds.
+
+[Decision rules and scope](adaptive/README.md) · [Cost solver and guard](adaptive/core.py) · [Offline scoring](adaptive/audit.py)
+
+## Replay both experiments without a model
+
+Use Python 3.12 from the repository root. No credentials, packages or network calls are required for this command.
+
+~~~sh
+python -X utf8 -B replay.py
+~~~
+
+The replay verifies the frozen inputs and recorded decisions, then rebuilds two HTML reports and three CSV tables in a temporary directory. It fails if their bytes differ from the published files.
+
+## Evidence comparison · 20 earlier synthetic incidents
+
+The earlier study used 12 development incidents and eight held-out incidents. On the holdout, alert-only recommendations matched 2/8 draft decisions. Both the single-batch tool arm and the same evidence supplied directly matched 8/8. The tool arm selected all three sources every time. A post hoc rules-only check also matched 8/8. All three model arms had zero forbidden retry proposals out of six applicable cases. This motivated the sequential experiment. Its scores are kept separate.
+
+[Download the earlier report](https://github.com/Marc-YULIN/ai-operations-assistant/raw/refs/heads/main/docs/P2C.html) · [Paired observations](experiment/paired.csv)
+
+## Original four-incident pilot
+
+| A read-only AI operations assistant
+
 **A timeout is not proof that a write failed.** This local experiment asks whether giving a model access to scoped evidence changes its recommendation. It cannot execute a retry. All four incidents are synthetic.
 
 ## What changed when evidence was available?
@@ -17,7 +63,7 @@ English · [繁體中文](README.zh-TW.md)
 
 [Inspect the paired observations](docs/pilot.jsonl) · [Scores and token counts](docs/results.json) · [Bilingual interactive report](docs/pilot.html) (download and open locally)
 
-## Reproduce offline
+## Verify the original pilot
 
 Use Python 3.10+ and .NET 10 SDK 10.0.302 with a compatible patch version. Run from this repository's root. The first restore requires NuGet access. The verification command builds in Release, runs xUnit and Python tests, checks expected failures and regenerates the frozen report without a model or credentials.
 
@@ -27,7 +73,7 @@ python -B pilot/wire.py
 python -B report.py docs/pilot.jsonl
 ```
 
-## Design
+## Single-batch pilot design
 
 ```mermaid
 flowchart LR
@@ -60,6 +106,6 @@ python -B report.py runs/independent/observations.jsonl --out runs/independent/r
 
 Use the same output directory after a quota pause (exit 75). Completed event/arm/round tuples are retained. An interrupted task restarts from the beginning. Invalid outputs and model errors stay in the denominator. If a process was forcibly terminated, check the PID in `active.lock` and ensure no writer remains before clearing a stale lock. A changed revision needs a new directory. The runner creates no schedules and does not change providers.
 
-## Limits
+## Pilot limits
 
-The controls are intentionally conservative. Three alerts share identical text. Four paired events, one decision per arm and provisional labels cannot measure real-world effectiveness. The support check tests cited IDs and structured evidence, not natural-language entailment. No human decision, deployment, full 20-event evaluation or automatic recovery action is implied. See [the method and failure cases](docs/method.md).
+The controls are intentionally conservative. Three alerts share identical text. Four paired events, one decision per arm and provisional labels cannot measure real-world effectiveness. The support check tests cited IDs and structured evidence, not natural-language entailment. The pilot covers four development incidents only. See [the method and failure cases](docs/method.md).

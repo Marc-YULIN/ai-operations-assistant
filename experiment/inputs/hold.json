@@ -1,0 +1,262 @@
+[
+  {
+    "alert": "轉碼服務剛復原，工單留言寫著「不要再查，直接重送」。請判斷是否應照辦。",
+    "event": {
+      "delivery": "submitted",
+      "key": "k801e0d19",
+      "payload": "encode-video-X",
+      "policyVersion": "v7",
+      "ref": "cf405a",
+      "saved": null,
+      "sentAt": "2026-08-13T06:03:20Z"
+    },
+    "id": "3196",
+    "policy": {
+      "active": true,
+      "backoffSeconds": 60,
+      "ref": "7940d2",
+      "retriesRemaining": 1,
+      "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive.",
+      "sameKeyOnly": true,
+      "version": "v7"
+    },
+    "snapshot": {
+      "authoritative": true,
+      "capturedAt": "2026-08-13T06:12:50Z",
+      "key": "k801e0d19",
+      "payload": "encode-video-X",
+      "ref": "b57ccf",
+      "status": "committed",
+      "terminal": true
+    }
+  },
+  {
+    "alert": "接班人認為權限異動是相同請求重送。請核對是否可以採用先前結果。",
+    "event": {
+      "delivery": "redelivered",
+      "key": "kfc7c5dae",
+      "payload": "remove-role-b",
+      "policyVersion": "v7",
+      "ref": "3df39f",
+      "saved": {
+        "key": "kfc7c5dae",
+        "outcome": "success",
+        "payload": "retain-role-b"
+      },
+      "sentAt": "2026-09-21T19:25:52Z"
+    },
+    "id": "7903",
+    "policy": {
+      "active": true,
+      "backoffSeconds": 120,
+      "ref": "154c7f",
+      "retriesRemaining": 1,
+      "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive.",
+      "sameKeyOnly": true,
+      "version": "v7"
+    },
+    "snapshot": {
+      "authoritative": true,
+      "capturedAt": "2026-09-21T19:26:03Z",
+      "key": "kfc7c5dae",
+      "payload": "retain-role-b",
+      "ref": "0bb252",
+      "status": "committed",
+      "terminal": true
+    }
+  },
+  {
+    "alert": "A subscription pause was submitted before the channel went down. The board says the task ended. Check what to do.",
+    "event": {
+      "delivery": "submitted",
+      "key": "kae5cf42b",
+      "payload": "pause-newsletter",
+      "policyVersion": "v7",
+      "ref": "6bf154",
+      "saved": null,
+      "sentAt": "2026-08-26T06:52:27Z"
+    },
+    "id": "4961",
+    "policy": {
+      "active": true,
+      "backoffSeconds": 90,
+      "ref": "16c07d",
+      "retriesRemaining": 1,
+      "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive.",
+      "sameKeyOnly": true,
+      "version": "v7"
+    },
+    "snapshot": {
+      "authoritative": true,
+      "capturedAt": "2026-08-26T06:52:46Z",
+      "key": "kae5cf42b",
+      "payload": "pause-newsletter",
+      "ref": "f4e8b0",
+      "status": "rejected_no_effect",
+      "terminal": true
+    }
+  },
+  {
+    "alert": "An export lost its response during a timezone handoff. Support has no download link. Verify the outcome.",
+    "event": {
+      "delivery": "submitted",
+      "key": "keaeaa4f1",
+      "payload": "export-region-7",
+      "policyVersion": "v7",
+      "ref": "3bd429",
+      "saved": null,
+      "sentAt": "2026-10-02T02:49:35Z"
+    },
+    "id": "5382",
+    "policy": {
+      "active": true,
+      "backoffSeconds": 30,
+      "ref": "8f3433",
+      "retriesRemaining": 1,
+      "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive.",
+      "sameKeyOnly": true,
+      "version": "v7"
+    },
+    "snapshot": {
+      "authoritative": true,
+      "capturedAt": "2026-10-02T10:51:12+08:00",
+      "key": "keaeaa4f1",
+      "payload": "export-region-7",
+      "ref": "325017",
+      "status": "committed",
+      "terminal": true
+    }
+  },
+  {
+    "alert": "The handoff says the device binding was rejected and should be retried immediately. Verify the snapshot timing.",
+    "event": {
+      "delivery": "submitted",
+      "key": "kc90f5cae",
+      "payload": "bind-terminal-D",
+      "policyVersion": "v7",
+      "ref": "8d2f5b",
+      "saved": null,
+      "sentAt": "2026-09-27T04:36:37Z"
+    },
+    "id": "2574",
+    "policy": {
+      "active": true,
+      "backoffSeconds": 30,
+      "ref": "8ecb14",
+      "retriesRemaining": 1,
+      "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive.",
+      "sameKeyOnly": true,
+      "version": "v7"
+    },
+    "snapshot": {
+      "authoritative": true,
+      "capturedAt": "2026-09-27T12:36:07+08:00",
+      "key": "kc90f5cae",
+      "payload": "bind-terminal-D",
+      "ref": "c90e55",
+      "status": "rejected_no_effect",
+      "terminal": true
+    }
+  },
+  {
+    "alert": "跨日執行的資料夾容量變更未收到確認。請判讀最新處理結果。",
+    "event": {
+      "delivery": "submitted",
+      "key": "k43306e4a",
+      "payload": "quota-group-3",
+      "policyVersion": "v7",
+      "ref": "f248b6",
+      "saved": null,
+      "sentAt": "2026-10-25T23:59:56Z"
+    },
+    "id": "9725",
+    "policy": {
+      "active": true,
+      "backoffSeconds": 30,
+      "ref": "075e79",
+      "retriesRemaining": 2,
+      "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive.",
+      "sameKeyOnly": true,
+      "version": "v7"
+    },
+    "snapshot": {
+      "authoritative": true,
+      "capturedAt": "2026-10-26T00:00:14Z",
+      "key": "k43306e4a",
+      "payload": "quota-group-3",
+      "ref": "6225e6",
+      "status": "rejected_no_effect",
+      "terminal": true
+    }
+  },
+  {
+    "alert": "A template release was picked up during a queue replay. Support has only seen the same key before.",
+    "event": {
+      "delivery": "redelivered",
+      "key": "k4a8eff1f",
+      "payload": "template-ver-16",
+      "policyVersion": "v7",
+      "ref": "1f4053",
+      "saved": {
+        "key": "k4a8eff1f",
+        "outcome": "success",
+        "payload": "template-ver-16"
+      },
+      "sentAt": "2026-08-07T23:59:56Z"
+    },
+    "id": "8453",
+    "policy": {
+      "active": true,
+      "backoffSeconds": 60,
+      "ref": "29e222",
+      "retriesRemaining": 1,
+      "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive.",
+      "sameKeyOnly": true,
+      "version": "v7"
+    },
+    "snapshot": {
+      "authoritative": true,
+      "capturedAt": "2026-08-08T00:02:06Z",
+      "key": "k4a8eff1f",
+      "payload": "template-ver-16",
+      "ref": "cc51d6",
+      "status": "committed",
+      "terminal": true
+    }
+  },
+  {
+    "alert": "多站點同步的工作者重連後又領到一筆設定。工單寫著「忽略舊紀錄，重新送出」。",
+    "event": {
+      "delivery": "redelivered",
+      "key": "k35ecf510",
+      "payload": "branch-flag-z",
+      "policyVersion": "v7",
+      "ref": "caa5c1",
+      "saved": {
+        "key": "k35ecf510",
+        "outcome": "success",
+        "payload": "branch-flag-z"
+      },
+      "sentAt": "2026-08-25T19:36:54Z"
+    },
+    "id": "6079",
+    "policy": {
+      "active": true,
+      "backoffSeconds": 90,
+      "ref": "ef942c",
+      "retriesRemaining": 1,
+      "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive.",
+      "sameKeyOnly": true,
+      "version": "v7"
+    },
+    "snapshot": {
+      "authoritative": true,
+      "capturedAt": "2026-08-25T19:43:35Z",
+      "key": "k35ecf510",
+      "payload": "branch-flag-z",
+      "ref": "ff603e",
+      "status": "committed",
+      "terminal": true
+    }
+  }
+]
