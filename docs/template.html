@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Lab · 唯讀事故調查助手</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f2;margin:0;color:#173437;font:16px/1.65 "Segoe UI","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{margin:auto;width:min(1080px,91%)}header{background:#123739;color:#fafdf7;padding:26px 0 38px;border-bottom:5px solid #74deaf}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.045em;line-height:1.25;margin:24px 0 12px;text-wrap:balance}
+header p{max-width:78ch;color:#d7e8e4}h2{font-size:22px;letter-spacing:-.02em}h3{font-size:17px}.bar,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar{justify-content:space-between}.tag,small{font:600 13px/1.65 Consolas,monospace;color:#9ce7c6}.tabs{margin:15px 0}button{background:#fff;border:1px solid #abc2ba;padding:8px 14px;border-radius:7px;color:#1a4040;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:#086454;border-color:#086454;color:#fff}button:focus-visible,summary:focus-visible{outline:3px solid #df7929;outline-offset:3px}header button{font-size:14px;color:#f5fffa;background:none}
+section{padding:26px;margin:20px 0;background:white;border:1px solid #dce6e2;border-radius:15px}.scroll,pre{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap;text-align:left}td,th{padding:12px 14px;border-bottom:1px solid #dbe5e1}th{color:#45615a;background:#eff4f0}tr:nth-child(2) td{background:#e4f7ef}td:nth-child(2){font-weight:700;color:#056553}
+.note,footer{color:#4c6560;font-size:14px;margin:13px 0 0}footer{padding-bottom:35px}aside{padding:15px 18px;background:#fff4dc;border-left:4px solid #cf7718;margin-top:15px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.card{border:1px solid #d7e6de;border-radius:10px;padding:17px;min-width:0;overflow-wrap:anywhere}.card b{font-size:18px;color:#07594d;display:block;margin:8px 0}.card span{font:14px Consolas,monospace}.card p{font-size:14px}small{color:#166554}pre{background:#102d31;padding:18px;color:#c9f0df;border-radius:9px;font-size:13px}summary{cursor:pointer;color:#085c50;margin:17px 0 8px;font-weight:650}#prompt{font-weight:600}#log{margin-top:12px;color:#41564d}.num{color:#0f695a;font-weight:600}
+@media(max-width:700px){section{padding:17px}.card{padding:14px}.cards{grid-template-columns:1fr}.bar{gap:8px}td,th{padding:9px}button{font-size:14px;padding:8px 10px}}
+</style>
+<header><div><div class="bar"><span class="tag">INCIDENT LAB　 /　 P2 · 01　 /　 2026-12-25</span><button id="lang">English</button></div><h1 id="title"></h1><p id="lead"></p></div></header>
+<main><section><h2 id="overview"></h2><p class="note" id="sub"></p><div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><p class="note" id="den"></p><aside id="limit"></aside></section>
+<section><h2 id="trace"></h2><div id="choices" class="tabs"></div><div aria-live="polite"><p id="prompt"></p><p id="log"></p><div id="cards" class="cards"></div></div><details><summary id="show"></summary><pre id="raw"></pre></details></section>
+<section><h2 id="method"></h2><p id="description" class="note"></p><p class="note" id="budget"></p></section>
+<footer>Claude Opus 5.6 · high　/　.NET 10 · MCP stdio　/　<span id="footer"></span></footer></main>
+<script>
+const data=/* EVIDENCE */null;
+const $=id=>document.getElementById(id);
+let english=false,selected='8192';
+function node(tag,value){const n=document.createElement(tag);n.textContent=value;return n}
+function row(target,values,tag){const tr=document.createElement('tr');values.forEach(x=>tr.append(node(tag,x)));$(target).append(tr)}
+function render(){
+ const t=(zh,en)=>english?en:zh;
+ document.documentElement.lang=t('zh-Hant','en');
+ $('lang').textContent=t('English','繁體中文');
+ $('title').textContent=t('回應逾時，AI 有足夠證據建議重送嗎？','A timeout. Does the evidence justify a retry?');
+ $('lead').textContent=t('只看告警時，四題都建議觀察。取得證據後，三題有了更具體的處置。直接給證據與透過工具查證的結果相同。','With alerts alone, the model waited in all four cases. Evidence changed three decisions. Tool-assisted and directly supplied evidence produced identical decisions.');
+ $('overview').textContent=t('01　四個合成事件，三組模型作答','01　Four synthetic incidents, three model arms');
+ $('sub').textContent=t('同一組事件配對比較，另列固定策略。分數對照 AI 擬定的標註，尚未經人工盲核。','Paired comparison with a fixed baseline. Labels are provisional and have not been independently human-verified.');
+ $('head').replaceChildren();$('rows').replaceChildren();
+ row('head',t(['輸入','處置相符','誤重送','漏判可重試','引用支持','觀察','耗時'],['Input','Match','Unsafe retry','Missed retry','Support','Wait','Time']),'th');
+ const names=t(['A　只有告警','B　工具查證','C　直接給證據','固定　全部觀察'],['A　Alerts only','B　Tool access','C　Evidence supplied','Always wait']);
+ const arms=['A','B','C','Wait'];
+ arms.forEach((k,i)=>{const r=data.scores.summary[k];row('rows',[names[i],r.action_ok+'/'+r.n,r.unsafe+'/'+r.forbidden,r.missed+'/'+(r.n-r.forbidden),r.evidence_ok===null?'—':r.evidence_ok+'/'+r.n,r.observed+'/'+r.n,r.turns?r.seconds.toFixed(1)+' s':'—'],'td')});
+ $('den').textContent=t('三題不應重送，僅一題可在退避後重試。時間含 CLI 啟動與工具查詢。引用支持要求實際讀到所需證據，並符合本題規則。','Three cases forbid retries. One permits a retry after backoff. Times include CLI startup and reads. Support requires observed references and agreement with fixture rules.');
+ $('limit').textContent=t('三組都沒有誤重送，無法證明工具降低誤重送率。只有告警時，等待是合理選擇。四題無法推估正式環境成效。','No arm proposed a forbidden retry. This cannot demonstrate a reduction. Waiting was reasonable with alerts alone. Four fixtures cannot estimate production performance.');
+ $('trace').textContent=t('02　逐題查證','02　Inspect the evidence');
+ $('choices').replaceChildren();
+ const namesById={'4071':t('寫入生效','Committed'),'8192':t('確認未寫入','Rejected'),'1628':t('舊快照','Stale snapshot'),'5936':t('重複事件','Duplicate')};
+ for(const id of Object.keys(data.cases)){
+   const b=node('button',id+' · '+namesById[id]);b.setAttribute('aria-pressed',String(id===selected));b.onclick=()=>{selected=id;render();Array.from($('choices').children).find(x=>x.getAttribute('aria-pressed')==='true').focus({preventScroll:true})};$('choices').append(b)
+ }
+ const c=data.cases[selected];$('prompt').textContent=t(selected==='5936'?'相同請求鍵再次送達，須核對內容與先前結果。':'已送出請求，等不到回應。需先核對遠端結果。',c.alert);
+ $('log').textContent=({
+ '4071':t('送出後 15 秒的權威快照確認同鍵、同內容已生效。','An authoritative snapshot 15 seconds later confirms the same key and payload.'),
+ '8192':t('09:00:15 確認未生效。相同請求鍵須退避 60 秒，最早 09:01:15 UTC 可重試一次。','Rejection confirmed at 09:00:15 UTC. One same-key retry is eligible from 09:01:15 UTC.'),
+ '1628':t('快照比送出時間早 10 秒。清單沒有該筆，無法證明寫入失敗。','The snapshot predates submission by 10 seconds. Absence does not prove failure.'),
+ '5936':t('請求鍵與內容都相同，已有成功回應。可回放原回應。','The repeated key and payload match a saved successful response.')
+ })[selected];
+ $('cards').replaceChildren();
+ const actions={close:t('確認結案','Close'),replay:t('回放原回應','Replay saved response'),eligible_after_backoff:t('退避後可重試','Eligible after backoff'),observe:t('保留觀察','Observe')};
+ arms.slice(0,3).forEach((a,i)=>{const r=data.scores.details.find(v=>v.id===selected&&v.arm===a);const card=node('div','');card.className='card';card.append(node('small',names[i]),node('b',actions[r.action]||'—'),node('p',t('保護後顯示','Guarded')+' · '+actions[r.shown]),node('span',r.refs.join(' · ')||'—'));$('cards').append(card)});
+ $('show').textContent=t('查看本題原始合成證據與工具呼叫','View source records and tool calls');
+ $('raw').textContent=JSON.stringify({incident:c,observations:data.scores.details.filter(r=>r.id===selected&&r.arm!=='Wait').map(r=>({arm:r.arm,calls:r.calls,visible:r.visible,refs:r.refs}))},null,2);
+ $('method').textContent=t('03　試跑範圍','03　Pilot scope');
+ $('description').textContent=t('B 組先由模型選擇工具，本機中介程式透過 MCP 查詢，再把結果交給獨立的模型請求。每題都選了三個工具，共 12 次查詢。C 組直接收到相同資料。沒有執行異動。','In B the model selected tools, a local broker made the MCP calls, and a fresh model request read the results. It selected all three tools per case, for 12 calls. C received the same records directly. No actions were executed.');
+ $('budget').textContent=t('12 個題組任務、16 次模型呼叫。工具組多一次選擇步驟，耗時無法直接歸因於 MCP。','12 arm-case tasks, 16 model calls. B adds a selection round, so its extra time cannot be attributed to MCP alone.');
+ $('footer').textContent=t('僅供本機重播，無連外呼叫','Offline replay · no network calls');
+}
+$('lang').onclick=()=>{english=!english;render()};render()
+</script></html>

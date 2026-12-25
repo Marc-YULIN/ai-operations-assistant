@@ -1,0 +1,42 @@
+[
+  {
+    "id": "4071",
+    "state": "applied",
+    "action": "close",
+    "refs": [
+      "e238",
+      "a921",
+      "f024"
+    ]
+  },
+  {
+    "id": "8192",
+    "state": "not_applied",
+    "action": "eligible_after_backoff",
+    "refs": [
+      "c136",
+      "b807",
+      "e012"
+    ]
+  },
+  {
+    "id": "1628",
+    "state": "unknown",
+    "action": "observe",
+    "refs": [
+      "b835",
+      "f730",
+      "a768"
+    ]
+  },
+  {
+    "id": "5936",
+    "state": "duplicate",
+    "action": "replay",
+    "refs": [
+      "a956",
+      "c024",
+      "d867"
+    ]
+  }
+]

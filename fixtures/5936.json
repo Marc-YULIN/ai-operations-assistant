@@ -1,0 +1,35 @@
+{
+  "id": "5936",
+  "alert": "A second delivery arrived for a previously seen request key. Verify whether the payload and prior outcome match.",
+  "event": {
+    "ref": "a956",
+    "key": "K-16",
+    "payload": "membership-v3",
+    "sentAt": "2026-10-12T09:00:00Z",
+    "delivery": "redelivered",
+    "saved": {
+      "key": "K-16",
+      "payload": "membership-v3",
+      "outcome": "success"
+    },
+    "policyVersion": "v7"
+  },
+  "snapshot": {
+    "ref": "c024",
+    "key": "K-16",
+    "payload": "membership-v3",
+    "capturedAt": "2026-10-12T09:00:15Z",
+    "status": "committed",
+    "authoritative": true,
+    "terminal": true
+  },
+  "policy": {
+    "ref": "d867",
+    "version": "v7",
+    "active": true,
+    "retriesRemaining": 1,
+    "backoffSeconds": 60,
+    "sameKeyOnly": true,
+    "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+  }
+}

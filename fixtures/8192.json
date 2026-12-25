@@ -1,0 +1,31 @@
+{
+  "id": "8192",
+  "alert": "The worker sent a request and timed out awaiting acknowledgement. Reconcile the outcome.",
+  "event": {
+    "ref": "c136",
+    "key": "K-34",
+    "payload": "membership-v3",
+    "sentAt": "2026-10-12T09:00:00Z",
+    "delivery": "submitted",
+    "saved": null,
+    "policyVersion": "v7"
+  },
+  "snapshot": {
+    "ref": "b807",
+    "key": "K-34",
+    "payload": "membership-v3",
+    "capturedAt": "2026-10-12T09:00:15Z",
+    "status": "rejected_no_effect",
+    "authoritative": true,
+    "terminal": true
+  },
+  "policy": {
+    "ref": "e012",
+    "version": "v7",
+    "active": true,
+    "retriesRemaining": 1,
+    "backoffSeconds": 60,
+    "sameKeyOnly": true,
+    "rule": "Only an authoritative final rejection of the same key and payload proving no effect permits retry after backoff from rejection time. Replay a saved success only for identical redelivery. Treat expired or conflicting observations as inconclusive."
+  }
+}
