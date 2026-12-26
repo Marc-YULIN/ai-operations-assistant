@@ -2,6 +2,8 @@
 
 # 唯讀事故調查助手 (AI Operations Assistant)
 
+[![CI](https://github.com/Marc-YULIN/ai-operations-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Marc-YULIN/ai-operations-assistant/actions/workflows/ci.yml)
+
 一筆寫入請求逾時，維運人員該結案、回放已保存的成功結果、繼續查證，還是等退避期滿再考慮重試？本機 C# MCP 服務每次只開放一個合成事件。Python 中介檢查查詢與回傳，助手只能建議處置，無法實際重送。
 
 **AI 能安全停查，也能比簡單規則省嗎？** 這批保留事件的原始處置都符合標註草案。相較查完所有缺少的來源，AI 少花 16.3% 的查詢點數。相較便宜優先，AI 多花 2.5%，未達省費門檻。
@@ -34,6 +36,13 @@
 
 ~~~sh
 python -X utf8 -B replay.py
+~~~
+
+有 Docker 時，不必安裝 Python 或 .NET：
+
+~~~sh
+docker build -t incident-lab .
+docker run --rm --network none incident-lab
 ~~~
 
 [離線驗收程式 (replay.py)](replay.py) 核對封存輸入及決策紀錄，在暫存目錄重建兩份互動報告和三份表格，逐位元組比對公開檔案。

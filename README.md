@@ -2,6 +2,8 @@ English · [繁體中文](README.zh-TW.md)
 
 # Incident Lab | A read-only AI operations assistant
 
+[![CI](https://github.com/Marc-YULIN/ai-operations-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Marc-YULIN/ai-operations-assistant/actions/workflows/ci.yml)
+
 A write timed out. Should an operator close the incident, return a saved result, wait, or consider a retry after backoff? A local C# MCP server exposes only the evidence for one synthetic incident. A Python broker checks each read. The assistant can recommend an action but cannot execute it.
 
 **Can the model stop safely and spend less than a simple rule?** It matched the draft decisions in both held-out runs and spent 16.3% fewer query points than reading every missing source. **The model still spent 2.5% more than cheapest-first** (640 points versus 656 for the model). The model missed the savings target.
@@ -34,6 +36,13 @@ Use Python 3.12 from the repository root. No credentials, packages or network ca
 
 ~~~sh
 python -X utf8 -B replay.py
+~~~
+
+With Docker, no local Python or .NET is needed:
+
+~~~sh
+docker build -t incident-lab .
+docker run --rm --network none incident-lab
 ~~~
 
 The replay verifies the frozen inputs and recorded decisions, then rebuilds two HTML reports and three CSV tables in a temporary directory. It fails if their bytes differ from the published files.
