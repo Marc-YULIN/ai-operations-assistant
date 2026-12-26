@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build, unit tests and frozen pilot
+        run: python -X utf8 -B verify.py
+      - name: Tool server over stdio
+        run: python -X utf8 -B pilot/wire.py
+      - name: Replay archived experiments
+        run: python -X utf8 -B replay.py
+      - name: Repository unchanged
+        shell: bash
+        run: git diff --exit-code
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t incident-lab .
+      - run: docker run --rm --network none incident-lab
